@@ -1,0 +1,101 @@
+# 🛒 E-Commerce Demand Forecasting
+
+A machine learning project that forecasts weekly product demand using real e-commerce transaction data. Built with XGBoost and deployed as an interactive Streamlit web app.
+
+🔗 **Live Demo**: [https://huggingface.co/spaces/Abhishek3411/ecommerce-demand-forecasting](https://huggingface.co/spaces/Abhishek3411/ecommerce-demand-forecasting)
+
+---
+
+## 📌 Project Overview
+
+Demand forecasting is a critical problem in e-commerce — companies like Zalando, Otto, and Amazon rely on accurate forecasts to manage inventory, reduce waste, and plan logistics. This project builds an end-to-end forecasting pipeline on real UK retail data and deploys it as an interactive web app.
+
+---
+
+## 📂 Dataset
+
+- **Source**: [UCI Online Retail II Dataset](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- **Size**: 1,067,371 transactions (2009–2011)
+- **Features**: Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country
+- **After cleaning**: 805,549 rows (removed nulls, cancelled orders, negative quantities)
+
+---
+
+## 🔧 Technical Approach
+
+### Data Cleaning
+- Removed rows with missing Customer ID and Description (~20% of data)
+- Removed cancelled orders (Invoice starting with 'C')
+- Filtered out negative/zero quantities and prices
+
+### Feature Engineering
+- Aggregated transactions into **weekly demand** (total quantity sold per week)
+- Created **lag features**: demand from 1, 2, 3, and 4 weeks ago
+- Created **rolling mean**: 4-week moving average to capture trend
+
+### Model
+- **Algorithm**: XGBoost Regressor
+- **Parameters**: 200 estimators, learning rate 0.05
+- **Train/Test Split**: Last 8 weeks held out for testing
+
+---
+
+## 📊 Results
+
+| Metric | Value |
+|--------|-------|
+| MAE (Mean Absolute Error) | 30,035 units |
+| MAPE (Mean Absolute % Error) | 20.0% |
+
+The model correctly captures the upward seasonal trend heading into the holiday season (Sep–Nov).
+
+---
+
+## 🚀 How to Run Locally
+
+```bash
+# Clone the repo
+git clone https://github.com/abhisheknsalian/ecommerce-demand-forecasting.git
+cd ecommerce-demand-forecasting
+
+# Install dependencies
+pip install pandas xgboost scikit-learn streamlit matplotlib
+
+# Run the app
+streamlit run app.py
+```
+
+---
+
+## 📁 Project Structure
+
+```
+├── app.py                  # Streamlit web app
+├── 01_eda.ipynb            # Full EDA and model training notebook
+├── weekly_demand.csv       # Cleaned weekly demand data
+└── README.md
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Python** — Data processing and modeling
+- **Pandas** — Data cleaning and feature engineering
+- **XGBoost** — Gradient boosting model for forecasting
+- **Scikit-learn** — Model evaluation metrics
+- **Streamlit** — Interactive web app
+- **Hugging Face Spaces** — Deployment
+
+---
+
+## 💡 Key Learnings
+
+- Real-world data requires significant cleaning (20% of rows removed)
+- Lag features are the core technique for time series forecasting with ML
+- More historical data significantly improves model accuracy (MAPE dropped from 36.8% to 20% when doubling the dataset)
+- Seasonal patterns (holiday spikes) are visible and partially captured by the model
+
+---
+
+Built by **Abhishek N Salian** | MSc Data Science, University of Europe for Applied Sciences, Berlin
